@@ -57,6 +57,9 @@
     "build-schema": "datamodel-codegen --input=openapi.yaml  --openapi-scopes schemas paths parameters --output=jupyter_cassini_server/schema/models.py --output-model-type=pydantic_v2.BaseModel && jlpm openapi-typescript openapi.yaml -o src/schema/schema.d.ts"
   },
   "dependencies": {
+    "@jupyter/collaboration": "^4.3.0",
+    "@jupyter/collaborative-drive": "^4.3.0",
+    "@jupyter/docprovider": "^4.3.0",
     "@jupyterlab/application": "^4.0.2",
     "@jupyterlab/apputils": "^4.1.2",
     "@jupyterlab/cells": "^4.0.2",
@@ -67,7 +70,7 @@
     "@jupyterlab/json-extension": "^4.0.2",
     "@jupyterlab/launcher": "^4.0.2",
     "@jupyterlab/markdownviewer": "^4.0.3",
-    "@jupyterlab/notebook": "^4.0.2",
+    "@jupyterlab/notebook": "^4.5.6",
     "@jupyterlab/observables": "5.0.2",
     "@jupyterlab/outputarea": "^4.0.2",
     "@jupyterlab/rendermime": "^4.0.2",
@@ -138,7 +141,17 @@
     },
     "extension": true,
     "mimeExtension": "lib/mimeextension",
-    "outputDir": "jupyter_cassini_server/labextension"
+    "outputDir": "jupyter_cassini_server/labextension",
+    "sharedPackages": {
+      "@jupyter/collaborative-drive": {
+        "bundled": true,
+        "singleton": true
+      },
+      "@jupyter/docprovider": {
+        "bundled": true,
+        "singleton": true
+      }
+    }
   },
   "stylelint": {
     "extends": [

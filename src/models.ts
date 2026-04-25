@@ -109,17 +109,21 @@ export class NotebookTierModel implements IDisposable {
 
     this._isDisposed = false;
     this._required = [];
-
+    
     const metaFile = (this.metaFile = new Context<DocumentRegistry.ICodeModel>({
       manager: cassini.contentService,
-      factory: new TextModelFactory(),
-      path: options.metaPath as string
+      factory: new TextModelFactory(cassini.contentProvider ? true : false),
+      path: options.metaPath as string,
+      contentProviderId: cassini.contentProvider ? 'rtc' : undefined
     }));
 
     metaFile.model.contentChanged.connect(
       () => this._changed.emit({ type: 'meta' }),
       this
     );
+
+    metaFile.model.sharedModel.changed.connect((sender, change) => console.log("internal" + change))
+
     metaFile.model.stateChanged.connect((sender, change) => {
       if (change.name === 'dirty') {
         this._changed.emit({ type: 'dirty' }); // the dirtiness of the metaFile is also part of the state of this model.

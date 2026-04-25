@@ -11,6 +11,8 @@ import { ILauncher } from '@jupyterlab/launcher';
 import { IEditorServices } from '@jupyterlab/codeeditor';
 import { IRenderMimeRegistry } from '@jupyterlab/rendermime';
 
+import { ICollaborativeContentProvider  } from '@jupyter/collaborative-drive';
+
 import { LabIcon } from '@jupyterlab/ui-components';
 
 import { WidgetExtension } from './widgetextension';
@@ -39,26 +41,31 @@ const extension: JupyterFrontEndPlugin<void> = {
     IRenderMimeRegistry,
     ILauncher
   ],
+  optional: [
+    ICollaborativeContentProvider
+  ],
   activate: (
     app: JupyterFrontEnd,
     palette: ICommandPalette,
     docManager: IDocumentManager,
     editorService: IEditorServices,
     rendermimeRegistry: IRenderMimeRegistry,
-    launcher: ILauncher
+    launcher: ILauncher,
+    collabContentProvider?: ICollaborativeContentProvider
   ) => {
     console.log(
-      'JupyterLab extension jupyter-cassini is activated holy cow that was hard!'
+      'JupyterLab extension jupyter-cassini is activated holy 🐄 that was hard!'
     );
     const { commands } = app;
     const command = 'cascommand';
-
+    
     cassini.initialize(
       app,
       docManager.services,
       editorService.factoryService,
       rendermimeRegistry,
-      commands
+      commands,
+      collabContentProvider
     );
 
     console.log(cassini);

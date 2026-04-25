@@ -7,6 +7,8 @@ import { ServiceManager } from '@jupyterlab/services';
 import { IEditorFactoryService } from '@jupyterlab/codeeditor';
 import { IRenderMimeRegistry } from '@jupyterlab/rendermime';
 
+import { ICollaborativeContentProvider } from '@jupyter/collaborative-drive'
+
 import { CasServerError, CassiniServer } from './services';
 import { FolderTierModel, NotebookTierModel, TierModel } from './models';
 import {
@@ -287,6 +289,8 @@ export class Cassini {
   rendermimeRegistry: IRenderMimeRegistry;
   tierModelManager: TierModelTreeManager;
   commandRegistry: CommandRegistry;
+  contentProvider?: ICollaborativeContentProvider;
+
   ajv: Ajv;
 
   protected resolveReady: (value: boolean) => void;
@@ -322,13 +326,16 @@ export class Cassini {
     contentService: ServiceManager.IManager,
     contentFactory: IEditorFactoryService,
     rendermimeRegistry: IRenderMimeRegistry,
-    commandRegistry: CommandRegistry
+    commandRegistry: CommandRegistry,
+    contentProvider?: ICollaborativeContentProvider
   ): Promise<boolean> {
     this.app = app;
     this.contentService = contentService;
     this.contentFactory = contentFactory;
     this.rendermimeRegistry = rendermimeRegistry;
     this.commandRegistry = commandRegistry;
+
+    this.contentProvider = contentProvider;
 
     this.treeManager
       .initialize()
