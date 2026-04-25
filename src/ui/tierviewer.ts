@@ -158,7 +158,7 @@ export class MarkdownEditor extends Panel {
 
       this.output.setHidden(false);
       this.editButton.setHidden(false);
-    } else {
+    } else {      
       this.editor.setHidden(false);
       this.checkButton.setHidden(false);
 
@@ -347,7 +347,7 @@ export class TierViewer extends BoxPanel {
 
     const model = change.new;
 
-    console.log(model);
+    cassini.globalAwareness?.setLocalStateField('current', `cas-meta:${model.metaFile.path}`)
 
     model.changed.connect(this.handleModelChanged, this);
 

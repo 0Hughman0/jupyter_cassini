@@ -7,6 +7,7 @@ import { ServiceManager } from '@jupyterlab/services';
 import { IEditorFactoryService } from '@jupyterlab/codeeditor';
 import { IRenderMimeRegistry } from '@jupyterlab/rendermime';
 
+import { IAwareness } from '@jupyter/ydoc'
 import { ICollaborativeContentProvider } from '@jupyter/collaborative-drive'
 
 import { CasServerError, CassiniServer } from './services';
@@ -289,7 +290,9 @@ export class Cassini {
   rendermimeRegistry: IRenderMimeRegistry;
   tierModelManager: TierModelTreeManager;
   commandRegistry: CommandRegistry;
+  
   contentProvider?: ICollaborativeContentProvider;
+  globalAwareness?: IAwareness;
 
   ajv: Ajv;
 
@@ -327,7 +330,8 @@ export class Cassini {
     contentFactory: IEditorFactoryService,
     rendermimeRegistry: IRenderMimeRegistry,
     commandRegistry: CommandRegistry,
-    contentProvider?: ICollaborativeContentProvider
+    contentProvider?: ICollaborativeContentProvider,
+    globalAwareness?: IAwareness
   ): Promise<boolean> {
     this.app = app;
     this.contentService = contentService;
@@ -336,6 +340,7 @@ export class Cassini {
     this.commandRegistry = commandRegistry;
 
     this.contentProvider = contentProvider;
+    this.globalAwareness = globalAwareness;
 
     this.treeManager
       .initialize()
